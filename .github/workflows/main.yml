@@ -16,7 +16,7 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          path: default
+          directory: default
           target: Win64
 
       - name: Upload Mod Artifact
