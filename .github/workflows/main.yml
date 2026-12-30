@@ -11,22 +11,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Setup Geode SDK
-        uses: geode-sdk/setup-geode@v2
-        with:
-          sdk: v4.0.0
 
       - name: Build Mod
-        uses: geode-sdk/build-geode@v2
+        id: build
+        uses: geode-sdk/build-geode-mod@main
         with:
-          root: default
-          platform: win
+          path: default
+          target: Win64
 
       - name: Upload Mod Artifact
         uses: actions/upload-artifact@v4
         with:
           name: auto-decor-windows
-          path: default/build/*.geode
+          path: ${{ steps.build.outputs.build-output }}
