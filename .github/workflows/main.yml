@@ -1,27 +1,21 @@
 name: Build Geode Mod
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
+  push:
+    branches:
+      - "**"
 
 jobs:
   build:
-    name: Build Windows Mod
-    runs-on: windows-latest
+    name: Build Windows
+    runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Mod
-        id: build
-        uses: geode-sdk/build-geode-mod@main
+      - uses: geode-sdk/build-geode-mod-action@v1
         with:
-          target: Win64
-          sdk: given
-          mod-path: default
-
-      - name: Upload Mod Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: auto-decor-windows
-          path: ${{ steps.build.outputs.build-output }}
+          target: win
+          upload: true
+          working-directory: default
