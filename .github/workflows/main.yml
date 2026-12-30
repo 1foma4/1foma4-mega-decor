@@ -1,0 +1,32 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Windows Mod
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Geode SDK
+        uses: geode-sdk/setup-geode@v2
+        with:
+          sdk: v4.0.0
+
+      - name: Build Mod
+        uses: geode-sdk/build-geode@v2
+        with:
+          root: default
+          platform: win
+
+      - name: Upload Mod Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-decor-windows
+          path: default/build/*.geode
