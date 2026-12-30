@@ -1,11 +1,13 @@
 {
-	"geode": "5.0.0",
-	"gd": {
-		"win": "2.208"
-	},
-	"id": "1foma4.auto-decor",
-	"name": "AUTO DECOR",
-	"version": "v0.1.0",
-	"developer": "1foma4",
-	"description": "Automatic decoration generator for Geometry Dash editor"
+  "geode": "5.11.2",
+  "gd": {
+    "win": "2.2081",
+    "android": "2.2081",
+    "mac": "2.2081",
+    "ios": "2.2081"
+  },
+  "id": "1foma4.mega-decor",
+  "name": "Mega Decor",
+  "version": "v1.0.0",
+  "developer": "1foma4"
 }
